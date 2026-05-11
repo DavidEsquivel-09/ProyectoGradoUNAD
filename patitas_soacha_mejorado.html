@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patitas Soacha - Encuentra tu Compañero</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #E8764C;
+            --primary-dark: #D45E2F;
+            --primary-light: #F39D7B;
+            --secondary: #2D5A3D;
+            --accent: #9ED5C3;
+            --dark: #2C2C2C;
+            --light: #F8F5F0;
+            --gray: #7A7A7A;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #F8F5F0 0%, #F5E6DC 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* HEADER */
+        header {
+            background: linear-gradient(135deg, var(--dark) 0%, #3a3a3a 100%);
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
+        .logo-icon {
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            box-shadow: 0 4px 15px rgba(232, 118, 76, 0.3);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: #DDD;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(232, 118, 76, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(232, 118, 76, 0.4);
+        }
+
+        /* STATS */
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            padding: 40px 40px;
+            background: white;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .stat-card {
+            text-align: center;
+            padding: 25px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, #F8F5F0 0%, #F5E6DC 100%);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 48px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--gray);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .stat-description {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 60px 40px;
+            background: white;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        /* GUIDES SECTION */
+        .guides {
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #F8F5F0 0%, #F5E6DC 100%);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-label {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 {
+            font-size: 42px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: var(--gray);
+        }
+
+        .guides-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .guide-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .guide-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+            border-color: var(--primary);
+        }
+
+        .guide-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(232, 118, 76, 0.1), rgba(147, 213, 195, 0.1));
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin-bottom: 20px;
+        }
+
+        .guide-tag {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--secondary);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        .guide-card h3 {
+            font-size: 20px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .guide-card ul {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .guide-card li {
+            font-size: 14px;
+            color: var(--gray);
+            padding: 8px 0;
+            border-bottom: 1px solid #F0F0F0;
+        }
+
+        .guide-card li:last-child {
+            border-bottom: none;
+        }
+
+        /* PETS SECTION */
+        .pets {
+            padding: 60px 40px;
+            background: white;
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 40px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            max-width: 500px;
+            padding: 15px 25px;
+            border: 2px solid #E0E0E0;
+            border-radius: 25px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 4px 15px rgba(232, 118, 76, 0.2);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid #E0E0E0;
+            border-radius: 25px;
+            background: white;
+            color: var(--dark);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .pets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .pet-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .pet-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, rgba(232, 118, 76, 0.1), rgba(147, 213, 195, 0.1));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            position: relative;
+        }
+
+        .pet-status {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: var(--primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .pet-status.available {
+            background: var(--success);
+        }
+
+        .pet-info {
+            padding: 25px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .pet-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .pet-type {
+            font-size: 13px;
+            color: var(--gray);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .pet-description {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.6;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .pet-location {
+            font-size: 13px;
+            color: var(--gray);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .pet-action-btn {
+            background: linear-gradient(135deg, var(--secondary) 0%, #1F4A2D 100%);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .pet-action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(45, 90, 61, 0.3);
+        }
+
+        .pet-action-btn.secondary {
+            background: linear-gradient(135deg, #E8764C 0%, var(--primary-dark) 100%);
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 40px;
+            text-align: center;
+        }
+
+        footer p {
+            font-size: 14px;
+            margin-bottom: 20px;
+            color: #CCC;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: #CCC;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .social-icon:hover {
+            transform: scale(1.1) translateY(-3px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1200px) {
+            .guides-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            .nav-menu {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            .stats-container,
+            .guides-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 36px;
+            }
+            .pets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <a href="#" class="logo">
+            <div class="logo-icon">🐾</div>
+            <div>
+                <div style="font-size: 20px;">Patitas Soacha</div>
+                <div style="font-size: 11px; color: #999;">Encuentra tu compañero ideal</div>
+            </div>
+        </a>
+        <nav class="nav-menu">
+            <a href="#adoption">Adopción</a>
+            <a href="#lost">Reportar Pérdida</a>
+            <a href="#guide">Guía</a>
+            <button class="btn-primary">Reportar</button>
+        </nav>
+    </header>
+
+    <!-- STATS -->
+    <section class="stats-container">
+        <div class="stat-card">
+            <div class="stat-number">1.200+</div>
+            <div class="stat-label">Mascotas reportadas</div>
+            <div class="stat-description">Gobernación Cundinamarca</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">47</div>
+            <div class="stat-label">En adopción</div>
+            <div class="stat-description">Activos en plataforma</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">23</div>
+            <div class="stat-label">Mascotas perdidas</div>
+            <div class="stat-description">Búsqueda activa</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">89</div>
+            <div class="stat-label">Adopciones logradas</div>
+            <div class="stat-description">Este año en Soacha</div>
+        </div>
+    </section>
+
+    <!-- HERO GUIDES -->
+    <section class="guides">
+        <div class="section-header">
+            <div class="section-label">Información clave</div>
+            <h2>Guía de tenencia responsable</h2>
+            <p>Todo lo que necesitas saber para ser un dueño consciente</p>
+        </div>
+        
+        <div class="guides-grid">
+            <!-- Guide 1 -->
+            <div class="guide-card">
+                <div class="guide-icon">🤔</div>
+                <div class="guide-tag">Preparación</div>
+                <h3>Antes de adoptar</h3>
+                <ul>
+                    <li>¿Tengo tiempo y espacio?</li>
+                    <li>¿Puedo cubrir alimentación?</li>
+                    <li>¿Mi familia está de acuerdo?</li>
+                    <li>¿Necesito vacunas?</li>
+                </ul>
+            </div>
+
+            <!-- Guide 2 -->
+            <div class="guide-card">
+                <div class="guide-icon">🛡️</div>
+                <div class="guide-tag">Prevención</div>
+                <h3>Evitar pérdidas</h3>
+                <ul>
+                    <li>Microchip identificación</li>
+                    <li>Mantén vacunas al día</li>
+                    <li>Revisa cerca y puertas</li>
+                    <li>Esterilizar para reducir</li>
+                </ul>
+            </div>
+
+            <!-- Guide 3 -->
+            <div class="guide-card">
+                <div class="guide-icon">📋</div>
+                <div class="guide-tag">Reporte</div>
+                <h3>Si pierdes tu mascota</h3>
+                <ul>
+                    <li>Reporta inmediatamente</li>
+                    <li>Comparte en redes</li>
+                    <li>Contacta municipio</li>
+                    <li>Cuida hasta encontrar</li>
+                </ul>
+            </div>
+
+            <!-- Guide 4 -->
+            <div class="guide-card">
+                <div class="guide-icon">⚖️</div>
+                <div class="guide-tag">Legal</div>
+                <h3>Derechos y deberes</h3>
+                <ul>
+                    <li>Ley 1774 de 2016</li>
+                    <li>Abandonar = multa</li>
+                    <li>Registro obligatorio</li>
+                    <li>Denuncia: Línea 123</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION ADOPTION -->
+    <section class="pets" id="adoption">
+        <div class="section-header">
+            <div class="section-label">Mascotas disponibles</div>
+            <h2>Encuentra tu compañero ideal</h2>
+            <p>Dale un hogar lleno de amor a quien más lo necesita</p>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" class="search-input" placeholder="Buscar por nombre, raza o barrio...">
+            <div class="filter-buttons">
+                <button class="filter-btn active">Todos</button>
+                <button class="filter-btn">🐕 Perros</button>
+                <button class="filter-btn">🐱 Gatos</button>
+            </div>
+        </div>
+
+        <div class="pets-grid">
+            <!-- Pet 1 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐕
+                    <div class="pet-status available">En adopción</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Rex</div>
+                    <div class="pet-type">Perro · 3 años</div>
+                    <div class="pet-description">Tranquilo y obediente. Bueno con niños. Necesita espacio para correr.</div>
+                    <div class="pet-location">📍 Compartir, Soacha</div>
+                    <button class="pet-action-btn">Solicitar adopción</button>
+                </div>
+            </div>
+
+            <!-- Pet 2 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐱
+                    <div class="pet-status available">En adopción</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Nala</div>
+                    <div class="pet-type">Gato · 3 años</div>
+                    <div class="pet-description">Gata atigrada cariñosa. Busca zonas tranquilas. Arisca con extraños.</div>
+                    <div class="pet-location">📍 León XIII, Soacha</div>
+                    <button class="pet-action-btn">Solicitar adopción</button>
+                </div>
+            </div>
+
+            <!-- Pet 3 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐕
+                    <div class="pet-status available">En adopción</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Max</div>
+                    <div class="pet-type">Perro · 2 años</div>
+                    <div class="pet-description">Negro, talla mediana. Muy amigable y le gusta acercarse a personas.</div>
+                    <div class="pet-location">📍 San Mateo, Soacha</div>
+                    <button class="pet-action-btn">Solicitar adopción</button>
+                </div>
+            </div>
+
+            <!-- Pet 4 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐱
+                    <div class="pet-status available">En adopción</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Cleo</div>
+                    <div class="pet-type">Gato · 1 año</div>
+                    <div class="pet-description">Blanca con manchas naranja. Responde a su nombre y es sociable.</div>
+                    <div class="pet-location">📍 Olivos, Soacha</div>
+                    <button class="pet-action-btn">Solicitar adopción</button>
+                </div>
+            </div>
+
+            <!-- Pet 5 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐕
+                    <div class="pet-status">Perdido</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Bruno</div>
+                    <div class="pet-type">Perro · 2 años</div>
+                    <div class="pet-description">Le encanta el ejercicio. Adestrado básico. Convive bien con otros perros.</div>
+                    <div class="pet-location">📍 Adiestrado básico</div>
+                    <button class="pet-action-btn secondary">Ver información</button>
+                </div>
+            </div>
+
+            <!-- Pet 6 -->
+            <div class="pet-card">
+                <div class="pet-image">
+                    🐱
+                    <div class="pet-status available">En adopción</div>
+                </div>
+                <div class="pet-info">
+                    <div class="pet-name">Nube</div>
+                    <div class="pet-type">Gato · 4 meses</div>
+                    <div class="pet-description">Completamente blanco y muy pequeño. Aún cachorro, necesita cuidados especiales.</div>
+                    <div class="pet-location">📍 Olivos, Soacha</div>
+                    <button class="pet-action-btn">Solicitar adopción</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>🐾 Patitas Soacha - Promoviendo la adopción responsable en Cundinamarca 🐾</p>
+        <div class="footer-links">
+            <a href="#about">Acerca de</a>
+            <a href="#contact">Contacto</a>
+            <a href="#privacy">Privacidad</a>
+            <a href="#terms">Términos</a>
+        </div>
+        <div class="social-links">
+            <div class="social-icon">f</div>
+            <div class="social-icon">🐦</div>
+            <div class="social-icon">📷</div>
+        </div>
+        <p style="margin-top: 30px; font-size: 12px; color: #999;">© 2024 Patitas Soacha. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>

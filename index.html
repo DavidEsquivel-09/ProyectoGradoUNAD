@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Patitas Soacha — Adopción y mascotas perdidas</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-mark">🐾</div>
+        <div>
+          <div class="logo-title">Patitas Soacha</div>
+          <div class="logo-sub">Soacha · Cundinamarca</div>
+        </div>
+      </div>
+      <nav class="nav" id="mainNav">
+        <button class="nav-btn active" data-tab="adopcion">Adopción</button>
+        <button class="nav-btn" data-tab="perdidas">Perdidas</button>
+        <button class="nav-btn" data-tab="reportar">Reportar</button>
+        <button class="nav-btn" data-tab="info">Guía</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Soacha, Cundinamarca</p>
+      <h1 class="hero-title">Cada mascota merece<br><em>un hogar y un nombre.</em></h1>
+      <p class="hero-desc">Más de 1.200 animales han sido reportados en Soacha. Aquí puedes adoptar, buscar mascotas perdidas y reportar nuevos casos.</p>
+    </div>
+  </section>
+
+  <!-- STATS STRIP -->
+  <div class="stats-strip">
+    <div class="stat-cell">
+      <div class="stat-number">1.200<span>+</span></div>
+      <div class="stat-text">Mascotas reportadas</div>
+      <div class="stat-sub">Gobernación Cundinamarca</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number" id="statAdopcion">47</div>
+      <div class="stat-text">En adopción</div>
+      <div class="stat-sub">Activos en plataforma</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number" id="statPerdidas">23</div>
+      <div class="stat-text">Mascotas perdidas</div>
+      <div class="stat-sub">Búsqueda activa</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-number">89</div>
+      <div class="stat-text">Adopciones logradas</div>
+      <div class="stat-sub">Este año en Soacha</div>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- TAB: ADOPCION -->
+    <section class="tab-section active" id="tab-adopcion">
+      <div class="section-header">
+        <div>
+          <p class="section-tag">Mascotas disponibles</p>
+          <h2 class="section-title">Encuentra tu compañero</h2>
+          <p class="section-desc">Dale un hogar lleno de amor a quien más lo necesita.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="searchAdopcion" type="text" placeholder="Buscar por nombre o barrio..." />
+        </div>
+        <div class="filter-group" id="filterAdopcion">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="perro">🐶 Perros</button>
+          <button class="filter-btn" data-filter="gato">🐱 Gatos</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="gridAdopcion"></div>
+    </section>
+
+    <!-- TAB: PERDIDAS -->
+    <section class="tab-section" id="tab-perdidas">
+      <div class="section-header">
+        <div>
+          <p class="section-tag">Búsqueda activa</p>
+          <h2 class="section-title">Mascotas perdidas</h2>
+          <p class="section-desc">¿Las reconoces? Ayuda a reunirlas con su familia.</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" id="searchPerdidas" type="text" placeholder="Buscar mascota perdida..." />
+        </div>
+        <div class="filter-group" id="filterPerdidas">
+          <button class="filter-btn active" data-filter="todos">Todos</button>
+          <button class="filter-btn" data-filter="perro">🐶 Perros</button>
+          <button class="filter-btn" data-filter="gato">🐱 Gatos</button>
+        </div>
+      </div>
+      <div class="cards-grid" id="gridPerdidas"></div>
+    </section>
+
+    <!-- TAB: REPORTAR -->
+    <section class="tab-section" id="tab-reportar">
+      <div class="section-header">
+        <div>
+          <p class="section-tag">Haz la diferencia</p>
+          <h2 class="section-title">Hacer un reporte</h2>
+          <p class="section-desc">Reporta una mascota perdida o ponla en adopción.</p>
+        </div>
+      </div>
+      <div class="forms-grid">
+        <div class="form-card">
+          <div class="form-card-header lost">
+            <div class="form-icon-wrap">🔍</div>
+            <div>
+              <h3>Mascota perdida</h3>
+              <p>Publica para encontrarla más rápido</p>
+            </div>
+          </div>
+          <form id="formPerdida" class="form-body">
+            <div class="form-row">
+              <div class="field"><label>Nombre</label><input type="text" placeholder="Ej: Toby" required /></div>
+              <div class="field"><label>Especie</label><select><option>Perro</option><option>Gato</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Raza</label><input type="text" placeholder="Ej: Mestizo" /></div>
+              <div class="field"><label>Color</label><input type="text" placeholder="Ej: Café y blanco" /></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Barrio donde se perdió</label><input type="text" placeholder="Ej: Ciudad Verde" /></div>
+              <div class="field"><label>Fecha de desaparición</label><input type="date" /></div>
+            </div>
+            <div class="field full"><label>Descripción y señas</label><textarea placeholder="Collar, microchip, señas particulares..."></textarea></div>
+            <div class="form-row">
+              <div class="field"><label>Teléfono de contacto</label><input type="tel" placeholder="300 123 4567" /></div>
+              <div class="field"><label>Recompensa (opcional)</label><input type="text" placeholder="Ej: $50.000" /></div>
+            </div>
+            <button type="submit" class="btn-submit lost-btn">Publicar reporte</button>
+          </form>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-header adopt">
+            <div class="form-icon-wrap">🏠</div>
+            <div>
+              <h3>Poner en adopción</h3>
+              <p>Dale la oportunidad de un nuevo hogar</p>
+            </div>
+          </div>
+          <form id="formAdopcion" class="form-body">
+            <div class="form-row">
+              <div class="field"><label>Nombre</label><input type="text" placeholder="Ej: Luna" required /></div>
+              <div class="field"><label>Especie</label><select><option>Perro</option><option>Gato</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Edad aproximada</label><input type="text" placeholder="Ej: 2 años" /></div>
+              <div class="field"><label>Sexo</label><select><option>Macho</option><option>Hembra</option></select></div>
+            </div>
+            <div class="form-row">
+              <div class="field"><label>Barrio</label><input type="text" placeholder="Ej: Compartir" /></div>
+              <div class="field"><label>¿Vacunado/a?</label><select><option>Sí</option><option>No</option><option>Parcialmente</option></select></div>
+            </div>
+            <div class="field full"><label>Historia y personalidad</label><textarea placeholder="¿Cómo es? ¿Qué necesita? ¿Convive con otros animales?"></textarea></div>
+            <div class="field"><label>Teléfono de contacto</label><input type="tel" placeholder="300 123 4567" /></div>
+            <button type="submit" class="btn-submit adopt-btn">Publicar en adopción</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB: INFO -->
+    <section class="tab-section" id="tab-info">
+      <div class="section-header">
+        <div>
+          <p class="section-tag">Información clave</p>
+          <h2 class="section-title">Guía de tenencia responsable</h2>
+          <p class="section-desc">Lo que todo dueño de mascota en Soacha debe saber.</p>
+        </div>
+      </div>
+      <div class="info-grid" id="infoGrid"></div>
+    </section>
+
+  </main>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <!-- MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
